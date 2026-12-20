@@ -4,6 +4,8 @@ Pull requests opened by the end-to-end tests. Nothing here matters, and everythi
 
 `main` needs one approving review and the `required` check to merge. A push to a pull request dismisses its approvals.
 
+The branch `two-teams` needs the same, and an approval from each code owner. Its `.github/CODEOWNERS` gives `one/` to one team and `two/` to another, so a pull request into it that changes a file in each asks both teams for a review.
+
 To make a check fail, add one of these files in a pull request:
 
 | File | Fails | Use it to test |
