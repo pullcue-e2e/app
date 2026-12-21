@@ -14,4 +14,6 @@ To make a check fail, add one of these files in a pull request:
 | `FAIL_OPTIONAL` | The `optional` job of `ci` | A check that is not required failing |
 | `FAIL_AFTER_MERGE` | The `deploy` job of `post-merge`, which runs only on `main` | A workflow failing after the pull request merges |
 
+A pull request opened with the file `ADD_WONTFIX` gets the label `wontfix` from the `label` workflow, some seconds later. Never merge that file.
+
 Remove `FAIL_AFTER_MERGE` again in a later pull request, or every later merge fails too.
