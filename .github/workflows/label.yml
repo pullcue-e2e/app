@@ -1,0 +1,22 @@
+# Adds the label wontfix to a pull request that has the file ADD_WONTFIX, some
+# time after it is opened, as a labelling workflow does.
+name: label
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [ -f ADD_WONTFIX ]; then
+            sleep 10
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/labels" -f "labels[]=wontfix"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
